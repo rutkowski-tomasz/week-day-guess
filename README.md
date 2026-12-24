@@ -5,28 +5,51 @@
 
 # week-day-guess
 
-This is a project that you can use to learn how to guess (or rather calculate) the day of the week of any given date.
+An app that helps you learn how to guess (or rather calculate) the day of the week of any given date.
 
 ## How can I calculate it?
 
-[How to Figure Out the Day of the Week For Any Date Ever](https://www.youtube.com/watch?v=714LTMNJy5M)
+Video explanation: [How to Figure Out the Day of the Week For Any Date Ever](https://www.youtube.com/watch?v=714LTMNJy5M)
+
+Add up these numbers, here for 23.12.1482:
+
+| Step | Example |
+| --- | --- |
+| Days from the month's reference date | 23.12 is 11 days after 12.12, 11 mod 7 = **4** |
+| Century offset | 1400 is the same as 2200, **5** |
+| Full twelves in the last two digits of the year | 82 has **6** |
+| Years left over | 82 - 6 × 12 = **10** |
+| Leap years in the years left over | 10 has **2** |
+| Sum mod 7, where 0 is Sunday | 27 mod 7 = 6, **Saturday** |
+
+For a date before the reference date, subtract the days instead and add 7 until the result is not negative: 1.01.2024 is 3 days before 4.01, -3 + 7 = **4**.
+
+- **Reference dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
+- **Century offsets**: 2000 is 2, 2100 is 0, 2200 is 5, 2300 is 3, and the pattern repeats every 400 years
+
+All dates use the Gregorian calendar, including those before its introduction in 1582.
 
 ## Project showcase
 
-A random date is being picked:
+A random date between 1200 and 2300 is picked:
 
 ![Guess](/showcase/guess.png "Guess")
 
-You can calculate which day of the week it was (or will be):
+Calculate which day of the week it is and pick your answer:
 
 ![Correct response](/showcase/correct.png "Correct response")
 
-The breakdown of how you should have calculated it yourself is displayed.
+The breakdown shows how you could have calculated it yourself. It is also displayed after an incorrect answer:
 
-## How to start project?
+![Incorrect response](/showcase/incorrect.png "Incorrect response")
+
+## Development
 
 ```shell
-npm start
+npm install   # install dependencies
+npm start     # run the app locally
+npm test      # run the tests
+npm run build # create a production build
 ```
 
 ## Project roadmap
