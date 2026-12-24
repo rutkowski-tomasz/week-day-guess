@@ -1,0 +1,63 @@
+import { isLeap } from './DateHelpers';
+
+// Day of each month that always falls on the year's doomsday (January and February assume a common year)
+const REFERENCE_DAYS = [3, 28, 14, 4, 9, 6, 11, 8, 5, 10, 7, 12];
+
+// Doomsday of the years 2000, 2100, 2200 and 2300; the pattern repeats every 400 years
+const CENTURY_OFFSETS = [2, 0, 5, 3];
+
+export interface DoomsdayBreakdown {
+    /** Day of the month used as the reference point */
+    referenceDay: number;
+    /** Days between the reference day and the date, negative when the date is earlier */
+    dayDifference: number;
+    /** dayDifference normalized to 0-6 */
+    dayOffset: number;
+    century: number;
+    /** Century between 2000 and 2300 that shares the same offset */
+    centuryReference: number;
+    centuryOffset: number;
+    yearOfCentury: number;
+    twelves: number;
+    remainder: number;
+    leapYears: number;
+    sum: number;
+    /** Resulting day of the week, 0 is Sunday */
+    weekDay: number;
+}
+
+export const getDoomsdayBreakdown = (date: Date): DoomsdayBreakdown => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const referenceDay = REFERENCE_DAYS[month] + (month < 2 && isLeap(year) ? 1 : 0);
+    const dayDifference = date.getDate() - referenceDay;
+    const dayOffset = ((dayDifference % 7) + 7) % 7;
+
+    const yearOfCentury = year % 100;
+    const century = year - yearOfCentury;
+    const centuryIndex = (century / 100) % 4;
+    const centuryReference = 2000 + centuryIndex * 100;
+    const centuryOffset = CENTURY_OFFSETS[centuryIndex];
+
+    const twelves = Math.floor(yearOfCentury / 12);
+    const remainder = yearOfCentury % 12;
+    const leapYears = Math.floor(remainder / 4);
+
+    const sum = dayOffset + centuryOffset + twelves + remainder + leapYears;
+
+    return {
+        referenceDay,
+        dayDifference,
+        dayOffset,
+        century,
+        centuryReference,
+        centuryOffset,
+        yearOfCentury,
+        twelves,
+        remainder,
+        leapYears,
+        sum,
+        weekDay: sum % 7,
+    };
+};
