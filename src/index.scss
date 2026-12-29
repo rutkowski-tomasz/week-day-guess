@@ -1,20 +1,25 @@
 :root {
-  --pink: #f4a6c0;
-  --green: #0c3b2e;
-  --paper: #fff7ec;
-  --canary: #ffcf33;
-  --tangerine: #ff7b3a;
-  --sky: #86cdf5;
-  --lilac: #c9a6ff;
+  --cobalt: #2138e0;
+  --deep-cobalt: #1a2dc4;
+  --white: #fff;
+  --blush: #ffb3a7;
+  --marker: #ffe14d;
 
-  --display: 'Ultra', 'Rockwell Extra Bold', serif;
-  --text: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+  // One color per number of the sum, shared by the planner and the breakdown
+  --offset-0: #ffffff;
+  --offset-1: #4fe08c;
+  --offset-2: #ffa6dc;
+  --offset-3: #c8f560;
+  --offset-4: #74dcff;
+
+  --display: 'League Gothic', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', 'Trebuchet MS', sans-serif;
 }
 
 body {
   margin: 0;
-  background: var(--pink);
-  color: var(--green);
+  background: var(--cobalt);
+  color: var(--white);
   font-family: var(--text);
   font-size: 1.125rem;
   line-height: 1.35;
@@ -22,12 +27,22 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-// One color per number of the sum, shared by the wheel and the breakdown
-.offset-0 { --offset-color: var(--paper); }
-.offset-1 { --offset-color: var(--tangerine); }
-.offset-2 { --offset-color: var(--sky); }
-.offset-3 { --offset-color: var(--canary); }
-.offset-4 { --offset-color: var(--lilac); }
+// Lines are drawn by uncovering them, which also works when they are stretched to the length of a name
+@keyframes reveal {
+  from {
+    clip-path: inset(-20% 120% -20% -20%);
+  }
+
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+
+@for $i from 0 through 4 {
+  .offset-#{$i} {
+    --offset-color: var(--offset-#{$i});
+  }
+}
 
 .visually-hidden {
   position: absolute;

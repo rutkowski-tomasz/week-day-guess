@@ -1,3 +1,5 @@
+export const DAYS_COUNT = 7;
+
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 const WEEK_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

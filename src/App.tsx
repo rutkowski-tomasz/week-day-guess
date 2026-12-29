@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import Breakdown from './Components/Breakdown';
 import Status, { GuessResult } from './Components/Status';
-import Wheel from './Components/Wheel';
-import { formatDayMonth, generateDate } from './Helpers/DateHelpers';
+import Week from './Components/Week';
+import { formatDate, generateDate } from './Helpers/DateHelpers';
 import { getDoomsdayBreakdown } from './Helpers/Doomsday';
 // After the components, so the page layout can position them
 import './App.scss';
@@ -29,18 +29,13 @@ function App() {
 
     return (
         <main className="app">
+            <div className="date-to-guess" data-testid="date-to-guess" ref={dateRef} tabIndex={-1}>{formatDate(date)}</div>
             <header className="prompt">
                 <h1 className={guess ? 'visually-hidden' : 'headline'}>Which weekday is this?</h1>
                 {!guess && <p>Not sure? Guess and see how it's done.</p>}
                 <Status weekDay={breakdown.weekDay} guess={guess} />
             </header>
-            <Wheel guessedDay={guess && guess.day} breakdown={breakdown} onGuess={onGuess}>
-                <div className="date-to-guess" data-testid="date-to-guess" ref={dateRef} tabIndex={-1}>
-                    <span>{formatDayMonth(date.getDate(), date.getMonth())}</span>
-                    <span className="visually-hidden">.</span>
-                    <span>{date.getFullYear()}</span>
-                </div>
-            </Wheel>
+            <Week guessedDay={guess && guess.day} breakdown={breakdown} onGuess={onGuess} />
             {guess !== null && (
                 <div className="solution">
                     <button type="button" className="next-date" onClick={onNextDate}>Next date</button>

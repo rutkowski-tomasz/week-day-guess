@@ -1,0 +1,112 @@
+.week {
+  // Time to fill in a single day after answering
+  --step-time: 55ms;
+
+  font-family: var(--display);
+  font-size: var(--row-font);
+  line-height: 1;
+
+  .day {
+    display: grid;
+    grid-template-columns: 3.15em minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--row);
+    margin: 0;
+    padding: 0 0.15em 0 var(--gutter);
+    border: 0;
+    border-radius: 0;
+    background: var(--cobalt);
+    color: var(--white);
+    font: inherit;
+    text-align: left;
+
+    &:nth-child(odd) {
+      background: var(--deep-cobalt);
+    }
+
+    // Sunday is printed in its own color, as on most calendars
+    &:first-child {
+      color: var(--blush);
+    }
+  }
+
+  button.day {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--white);
+        color: var(--cobalt);
+      }
+    }
+
+    &:active,
+    &:focus-visible {
+      outline: none;
+      background: var(--marker);
+      color: var(--cobalt);
+    }
+  }
+
+  .name {
+    position: relative;
+    justify-self: start;
+    // Leaves room for the tails of the letters
+    transform: translateY(-0.035em);
+  }
+
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-self: stretch;
+    font-size: 0.8em;
+  }
+
+  .count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1px;
+    background: var(--offset-color);
+    color: var(--cobalt);
+    animation: appear 1ms calc(var(--count) * var(--step-time)) both;
+  }
+
+  .circle,
+  .strike {
+    position: absolute;
+    inset: -0.01em -0.14em 0;
+    width: calc(100% + 0.28em);
+    height: 1.06em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--marker);
+    stroke-width: clamp(4px, 0.085em, 11px);
+    stroke-linecap: round;
+
+    path {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .circle path {
+    animation: reveal 420ms calc(var(--sum) * var(--step-time) + 150ms) ease-in-out both;
+  }
+
+  .strike path {
+    animation: reveal 180ms ease-out both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

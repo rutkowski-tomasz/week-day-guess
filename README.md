@@ -22,7 +22,7 @@ Add up five small numbers, here for 23.12.1482:
 | Leap years among them, one for every full four | **2** of those 10 |
 | Sum, counted in days after Sunday | 27 days are 3 weeks and 6 days, **Saturday** |
 
-The app draws the same sum on a wheel: count clockwise from Sunday, and every full turn is a week.
+The app counts the same sum on a wall planner: start after Sunday, fill in a day at a time, and every column is a week.
 
 For a date before the key date, count backwards and add weeks until the number is not negative: 1.01.2024 is 3 days before 4.01, and -3 plus a week = **4**.
 
@@ -37,13 +37,17 @@ You get a random date between 1200 and 2300:
 
 ![Guess](/showcase/guess.png "Guess")
 
-Work out its weekday and pick it on the wheel:
+Work out its weekday and pick its row on the planner:
 
 ![Correct response](/showcase/correct.png "Correct response")
 
-The sum winds round the wheel, one color per number, and lands on the correct day. A wrong answer shows you the same steps:
+The sum fills the planner, one color per number, and ends on the correct day. A wrong answer shows you the same steps:
 
 ![Incorrect response](/showcase/incorrect.png "Incorrect response")
+
+Hover, tap or press Enter on an underlined term to see why a step works or what to remember for it:
+
+![Explanation](/showcase/explanation.png "Explanation")
 
 ## Development
 

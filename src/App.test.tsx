@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import * as DateHelpers from './Helpers/DateHelpers';
@@ -11,7 +11,7 @@ afterEach(() => {
     jest.restoreAllMocks();
 });
 
-test('renders call to action, a random date and a wheel of seven days', () => {
+test('renders call to action, a random date and seven weekdays', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Which weekday is this?' })).toBeInTheDocument();
     expect(screen.getByTestId('date-to-guess')).toHaveTextContent(/^\d{2}\.\d{2}\.\d{4}$/);
@@ -49,11 +49,6 @@ describe('with 23.12.1482 (Saturday)', () => {
             '+2 2 of those 10 are leap years',
             '27 3 weeks and 6 days after Sunday is Saturday',
         ]);
-    });
-
-    test.each(['Enter', ' '])('accepts a guess with the "%s" key', (key) => {
-        fireEvent.keyDown(screen.getByRole('button', { name: 'Saturday' }), { key });
-        expect(screen.getByRole('status')).toHaveTextContent("Yes, it's Saturday.");
     });
 
     test('accepts only one guess per date', () => {

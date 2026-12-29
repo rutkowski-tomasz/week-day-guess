@@ -1,8 +1,7 @@
 import { ReactNode } from 'react';
-import { formatDayMonth, formatMonth, formatWeekDay } from '../Helpers/DateHelpers';
+import { DAYS_COUNT, formatDayMonth, formatMonth, formatWeekDay } from '../Helpers/DateHelpers';
 import { DoomsdayBreakdown } from '../Helpers/Doomsday';
-import { DAYS_COUNT } from '../Helpers/WheelGeometry';
-import KeyCenturies from './KeyCenturies';
+import { KeyCenturies, KeyDates, LeapYears, RemainingYears, Twelves, WeekDayNumbers, WholeWeeks } from './Explanations';
 import './Breakdown.scss';
 
 interface BreakdownProps {
@@ -12,20 +11,25 @@ interface BreakdownProps {
 
 const pluralize = (count: number, singular: string): string => `${count} ${singular}${count === 1 ? '' : 's'}`;
 
-const describeDay = (date: Date, { referenceDay, dayDifference, dayOffset }: DoomsdayBreakdown): string => {
+const describeDay = (date: Date, breakdown: DoomsdayBreakdown): ReactNode => {
+    const { referenceDay, dayDifference, dayOffset } = breakdown;
     const month = date.getMonth();
     const keyDate = formatDayMonth(referenceDay, month);
-    const monthName = formatMonth(month);
+    const term = <KeyDates breakdown={breakdown} month={month}>{formatMonth(month)}'s key date</KeyDates>;
 
     if (dayDifference === 0) {
-        return `${keyDate} is ${monthName}'s key date`;
+        return <>{keyDate} is {term}</>;
     }
 
     const weeks = (dayOffset - dayDifference) / DAYS_COUNT;
     const weeksText = Math.abs(weeks) === 1 ? 'a week' : `${Math.abs(weeks)} weeks`;
-    const correction = weeks === 0 ? '' : `, ${weeks > 0 ? 'plus' : 'minus'} ${weeksText}`;
     const direction = dayDifference > 0 ? 'after' : 'before';
-    return `${pluralize(Math.abs(dayDifference), 'day')} ${direction} ${keyDate}, ${monthName}'s key date${correction}`;
+    return (
+        <>
+            {pluralize(Math.abs(dayDifference), 'day')} {direction} {keyDate}, {term}
+            {weeks !== 0 && <>, <WholeWeeks breakdown={breakdown}>{weeks > 0 ? 'plus' : 'minus'} {weeksText}</WholeWeeks></>}
+        </>
+    );
 };
 
 const describeCentury = (breakdown: DoomsdayBreakdown): ReactNode => {
@@ -36,33 +40,42 @@ const describeCentury = (breakdown: DoomsdayBreakdown): ReactNode => {
         : <>The {century}s start at {centuryOffset}, <KeyCenturies breakdown={breakdown}>like the {centuryReference}s</KeyCenturies></>;
 };
 
-const describeTwelves = ({ yearOfCentury, twelves }: DoomsdayBreakdown): string => {
-    if (twelves === 0) {
-        return `No twelves fit into ${yearOfCentury}`;
-    }
+const describeTwelves = ({ yearOfCentury, twelves }: DoomsdayBreakdown): ReactNode => (
+    <>
+        {twelves === 0 ? 'No' : twelves} <Twelves>{twelves === 1 ? 'twelve' : 'twelves'}</Twelves>{' '}
+        {twelves === 1 ? 'fits' : 'fit'} into {yearOfCentury}
+    </>
+);
 
-    return twelves === 1 ? `1 twelve fits into ${yearOfCentury}` : `${twelves} twelves fit into ${yearOfCentury}`;
+const describeRemainder = (breakdown: DoomsdayBreakdown): ReactNode => {
+    const { remainder } = breakdown;
+
+    return (
+        <>
+            <RemainingYears breakdown={breakdown}>{remainder === 0 ? 'No years' : pluralize(remainder, 'year')}</RemainingYears>{' '}
+            {remainder === 1 ? 'remains' : 'remain'}
+        </>
+    );
 };
 
-const describeRemainder = ({ remainder }: DoomsdayBreakdown): string => {
-    if (remainder === 0) {
-        return 'No years remain';
-    }
+const describeLeapYears = (breakdown: DoomsdayBreakdown): ReactNode => {
+    const { remainder, leapYears } = breakdown;
 
-    return remainder === 1 ? '1 year remains' : `${remainder} years remain`;
-};
-
-const describeLeapYears = ({ remainder, leapYears }: DoomsdayBreakdown): string => {
     if (leapYears === 0) {
-        return remainder === 0 ? 'So no leap years either' : 'No leap years among them';
+        const term = <LeapYears breakdown={breakdown}>leap years</LeapYears>;
+        return remainder === 0 ? <>So no {term} either</> : <>No {term} among them</>;
     }
 
-    return leapYears === 1 ? `1 of those ${remainder} is a leap year` : `${leapYears} of those ${remainder} are leap years`;
+    return leapYears === 1
+        ? <>1 of those {remainder} is a <LeapYears breakdown={breakdown}>leap year</LeapYears></>
+        : <>{leapYears} of those {remainder} are <LeapYears breakdown={breakdown}>leap years</LeapYears></>;
 };
 
-const describeSum = ({ sum, weekDay }: DoomsdayBreakdown): string => {
+const describeSum = (breakdown: DoomsdayBreakdown): ReactNode => {
+    const { sum, weekDay } = breakdown;
+
     if (sum === 0) {
-        return 'Nothing to add, so it stays Sunday';
+        return <>Nothing to add, so it <WeekDayNumbers breakdown={breakdown}>stays Sunday</WeekDayNumbers></>;
     }
 
     const weeks = Math.floor(sum / DAYS_COUNT);
@@ -70,7 +83,12 @@ const describeSum = ({ sum, weekDay }: DoomsdayBreakdown): string => {
         weeks > 0 && pluralize(weeks, 'week'),
         weekDay > 0 && pluralize(weekDay, 'day'),
     ].filter(Boolean);
-    return `${parts.join(' and ')} after Sunday is ${weekDay === 0 ? 'Sunday again' : formatWeekDay(weekDay)}`;
+    return (
+        <>
+            {parts.join(' and ')} <WeekDayNumbers breakdown={breakdown}>after Sunday</WeekDayNumbers>{' '}
+            is {weekDay === 0 ? 'Sunday again' : formatWeekDay(weekDay)}
+        </>
+    );
 };
 
 function Breakdown({ date, breakdown }: BreakdownProps) {
