@@ -1,4 +1,18 @@
-import { formatDate, formatDayMonth, formatWeekDay, isLeap } from './DateHelpers';
+import { formatDate, formatDayMonth, formatWeekDay, generateDate, isLeap } from './DateHelpers';
+
+afterEach(() => {
+    jest.restoreAllMocks();
+});
+
+test.each([
+    ['first', 0, '01.01.1200'],
+    ['last', 1 - Number.EPSILON, '31.12.2300'],
+])('generates the %s day of the range', (_, random, expected) => {
+    jest.spyOn(Math, 'random').mockReturnValue(random);
+    const date = generateDate();
+    expect(formatDate(date)).toBe(expected);
+    expect(date.getHours()).toBe(12);
+});
 
 test('pads day and month', () => {
     expect(formatDate(new Date(1905, 2, 7))).toBe('07.03.1905');

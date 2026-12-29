@@ -1,13 +1,14 @@
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
 const WEEK_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 const pad = (value: number): string => value.toString().padStart(2, '0');
 
+/** Picks a random day between 1 January of startYear and 31 December of endYear (inclusive). */
 export const generateDate = (startYear = 1200, endYear = 2300): Date => {
-    const startDate = new Date(startYear, 1, 1);
-    const endDate = new Date(endYear, 12, 31);
-
-    const diff = endDate.getTime() - startDate.getTime();
-    return new Date(startDate.getTime() + (Math.random() * diff));
+    const daysCount = (Date.UTC(endYear + 1, 0, 1) - Date.UTC(startYear, 0, 1)) / MS_PER_DAY;
+    // Noon keeps the calendar day stable if the device's time zone changes while guessing
+    return new Date(startYear, 0, 1 + Math.floor(Math.random() * daysCount), 12);
 };
 
 export const formatDayMonth = (day: number, month: number): string => `${pad(day)}.${pad(month + 1)}`;
