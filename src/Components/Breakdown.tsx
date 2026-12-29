@@ -1,56 +1,92 @@
+import { DAYS_COUNT, formatDayMonth, formatMonth, formatWeekDay } from '../Helpers/DateHelpers';
+import { DoomsdayBreakdown } from '../Helpers/Doomsday';
 import './Breakdown.scss';
-import { formatDayMonth, formatWeekDay } from '../Helpers/DateHelpers';
-import { getDoomsdayBreakdown } from '../Helpers/Doomsday';
 
 interface BreakdownProps {
     date: Date;
+    breakdown: DoomsdayBreakdown;
 }
 
-const describeDifference = (difference: number, reference: string): string => {
-    if (difference === 0) {
-        return `reference date ${reference}`;
+const pluralize = (count: number, singular: string): string => `${count} ${singular}${count === 1 ? '' : 's'}`;
+
+const describeDay = (date: Date, { referenceDay, dayDifference, dayOffset }: DoomsdayBreakdown): string => {
+    const month = date.getMonth();
+    const keyDate = formatDayMonth(referenceDay, month);
+    const monthName = formatMonth(month);
+
+    if (dayDifference === 0) {
+        return `${keyDate} is ${monthName}'s key date`;
     }
 
-    const days = Math.abs(difference);
-    return `${days} ${days === 1 ? 'day' : 'days'} ${difference > 0 ? 'after' : 'before'} ${reference}`;
+    const weeks = (dayOffset - dayDifference) / DAYS_COUNT;
+    const weeksText = Math.abs(weeks) === 1 ? 'a week' : `${Math.abs(weeks)} weeks`;
+    const correction = weeks === 0 ? '' : `, ${weeks > 0 ? 'plus' : 'minus'} ${weeksText}`;
+    const direction = dayDifference > 0 ? 'after' : 'before';
+    return `${pluralize(Math.abs(dayDifference), 'day')} ${direction} ${keyDate}, ${monthName}'s key date${correction}`;
 };
 
-function Breakdown({ date }: BreakdownProps) {
-    const month = date.getMonth();
-    const {
-        referenceDay, dayDifference, dayOffset,
-        century, centuryReference, centuryOffset,
-        yearOfCentury, twelves, remainder, leapYears,
-        sum, weekDay,
-    } = getDoomsdayBreakdown(date);
+const describeCentury = ({ century, centuryReference, centuryOffset }: DoomsdayBreakdown): string =>
+    `The ${century}s start at ${centuryOffset}${century === centuryReference ? '' : `, like the ${centuryReference}s`}`;
 
-    const rows: [label: string, offset: number, description: string][] = [
-        [`${formatDayMonth(date.getDate(), month)} is`, dayOffset, describeDifference(dayDifference, formatDayMonth(referenceDay, month))],
-        [`${century} is`, centuryOffset, century === centuryReference ? 'century offset' : `same as ${centuryReference}`],
-        [`${yearOfCentury} has`, twelves, twelves === 1 ? 'full twelve' : 'full twelves'],
-        [`${yearOfCentury} has`, remainder, remainder === 1 ? 'year left over' : 'years left over'],
-        [`${remainder} has`, leapYears, leapYears === 1 ? 'leap year' : 'leap years'],
+const describeTwelves = ({ yearOfCentury, twelves }: DoomsdayBreakdown): string => {
+    if (twelves === 0) {
+        return `No twelves fit into ${yearOfCentury}`;
+    }
+
+    return twelves === 1 ? `1 twelve fits into ${yearOfCentury}` : `${twelves} twelves fit into ${yearOfCentury}`;
+};
+
+const describeRemainder = ({ remainder }: DoomsdayBreakdown): string => {
+    if (remainder === 0) {
+        return 'No years remain';
+    }
+
+    return remainder === 1 ? '1 year remains' : `${remainder} years remain`;
+};
+
+const describeLeapYears = ({ remainder, leapYears }: DoomsdayBreakdown): string => {
+    if (leapYears === 0) {
+        return remainder === 0 ? 'So no leap years either' : 'No leap years among them';
+    }
+
+    return leapYears === 1 ? `1 of those ${remainder} is a leap year` : `${leapYears} of those ${remainder} are leap years`;
+};
+
+const describeSum = ({ sum, weekDay }: DoomsdayBreakdown): string => {
+    if (sum === 0) {
+        return 'Nothing to add, so it stays Sunday';
+    }
+
+    const weeks = Math.floor(sum / DAYS_COUNT);
+    const parts = [
+        weeks > 0 && pluralize(weeks, 'week'),
+        weekDay > 0 && pluralize(weekDay, 'day'),
+    ].filter(Boolean);
+    return `${parts.join(' and ')} after Sunday is ${weekDay === 0 ? 'Sunday again' : formatWeekDay(weekDay)}`;
+};
+
+function Breakdown({ date, breakdown }: BreakdownProps) {
+    const descriptions = [
+        describeDay(date, breakdown),
+        describeCentury(breakdown),
+        describeTwelves(breakdown),
+        describeRemainder(breakdown),
+        describeLeapYears(breakdown),
     ];
 
     return (
-        <table className="breakdown" aria-label="Calculation breakdown">
-            <tbody>
-                {rows.map(([label, offset, description], i) => (
-                    <tr key={i}>
-                        <th scope="row">{label}</th>
-                        <td className="offset">+{offset}</td>
-                        <td>{description}</td>
-                    </tr>
-                ))}
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th scope="row">Sum is</th>
-                    <td className="offset">+{sum}</td>
-                    <td>{sum} mod 7 = {weekDay}, <b>{formatWeekDay(weekDay)}</b></td>
-                </tr>
-            </tfoot>
-        </table>
+        <ol className="breakdown" aria-label="How to work it out">
+            {descriptions.map((description, i) => (
+                <li key={i}>
+                    <span className={`number offset-${i}`}>+{breakdown.offsets[i]}</span>{' '}
+                    <span className="description">{description}</span>
+                </li>
+            ))}
+            <li className="sum">
+                <span className="number">{breakdown.sum}</span>{' '}
+                <span className="description">{describeSum(breakdown)}</span>
+            </li>
+        </ol>
     );
 }
 

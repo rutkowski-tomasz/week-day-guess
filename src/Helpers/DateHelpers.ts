@@ -1,6 +1,13 @@
+export const DAYS_COUNT = 7;
+
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 const WEEK_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+];
 
 const pad = (value: number): string => value.toString().padStart(2, '0');
 
@@ -17,5 +24,15 @@ export const formatDate = (date: Date): string =>
     `${formatDayMonth(date.getDate(), date.getMonth())}.${date.getFullYear()}`;
 
 export const formatWeekDay = (day: number): string => WEEK_DAYS[day] ?? 'Unknown day';
+
+export const formatMonth = (month: number): string => MONTHS[month];
+
+export const formatDuration = (seconds: number): string => {
+    if (seconds < 60) {
+        return `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+    }
+
+    return `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
+};
 
 export const isLeap = (year: number): boolean => new Date(year, 1, 29).getDate() === 29;

@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
-import 'primereact/resources/themes/lara-light-indigo/theme.css';
-import 'primereact/resources/primereact.min.css';
-import './App.scss';
 import Breakdown from './Components/Breakdown';
-import Guess from './Components/Guess';
 import Status, { GuessResult } from './Components/Status';
+import Week from './Components/Week';
 import { formatDate, generateDate } from './Helpers/DateHelpers';
+import { getDoomsdayBreakdown } from './Helpers/Doomsday';
+// After the components, so the page layout can position them
+import './App.scss';
 
 function App() {
     const [date, setDate] = useState(() => generateDate());
@@ -13,11 +13,13 @@ function App() {
     const [guess, setGuess] = useState<GuessResult | null>(null);
     const dateRef = useRef<HTMLDivElement>(null);
 
+    const breakdown = getDoomsdayBreakdown(date);
+
     const onGuess = (day: number) => {
         setGuess({ day, seconds: Math.floor((Date.now() - startTime) / 1000) });
     };
 
-    const onGenerateNewGuess = () => {
+    const onNextDate = () => {
         setDate(generateDate());
         setStartTime(Date.now());
         setGuess(null);
@@ -27,17 +29,19 @@ function App() {
 
     return (
         <main className="app">
-            <h1 className="call-to-action">What day of the week is this date?</h1>
-            <div className="date-to-guess" data-testid="date-to-guess" ref={dateRef} tabIndex={-1}>
-                {formatDate(date)}
-            </div>
-            <Status date={date} guess={guess} />
-            <Guess
-                hasGuessed={guess !== null}
-                onGenerateNewGuess={onGenerateNewGuess}
-                onGuess={onGuess}
-            />
-            {guess !== null && <Breakdown date={date} />}
+            <div className="date-to-guess" data-testid="date-to-guess" ref={dateRef} tabIndex={-1}>{formatDate(date)}</div>
+            <header className="prompt">
+                <h1 className={guess ? 'visually-hidden' : 'headline'}>Which weekday is this?</h1>
+                {!guess && <p>Not sure? Guess and see how it's done.</p>}
+                <Status weekDay={breakdown.weekDay} guess={guess} />
+            </header>
+            <Week guessedDay={guess && guess.day} breakdown={breakdown} onGuess={onGuess} />
+            {guess !== null && (
+                <div className="solution">
+                    <button type="button" className="next-date" onClick={onNextDate}>Next date</button>
+                    <Breakdown date={date} breakdown={breakdown} />
+                </div>
+            )}
         </main>
     );
 }

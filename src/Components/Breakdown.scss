@@ -1,30 +1,37 @@
 .breakdown {
-  margin-top: 1rem;
-  border-collapse: collapse;
-  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-  th,
-  td {
-    padding: 0 0.75rem 0 0;
-    text-align: left;
-    vertical-align: top;
+  li {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr);
+    column-gap: 0.7em;
+    align-items: start;
+    padding: 0.18em 0;
   }
 
-  td:last-child {
-    padding-right: 0;
+  // Filled like the days that it adds to the planner
+  .number {
+    padding: 0.08em 0;
+    background: var(--offset-color, transparent);
+    color: var(--cobalt);
+    font-family: var(--display);
+    font-size: 1.4em;
+    line-height: 1.05;
+    text-align: center;
   }
 
-  th {
-    font-weight: 400;
-    white-space: nowrap;
+  .description {
+    padding-top: 0.08em;
+    line-height: 1.3;
   }
 
-  .offset {
+  .sum {
     font-weight: 700;
-    text-align: right;
-  }
 
-  tfoot {
-    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    .number {
+      color: var(--white);
+    }
   }
 }

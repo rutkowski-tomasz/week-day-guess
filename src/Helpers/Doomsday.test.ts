@@ -25,6 +25,7 @@ test('breaks down each step of the calculation', () => {
         twelves: 6,
         remainder: 10,
         leapYears: 2,
+        offsets: [4, 5, 6, 10, 2],
         sum: 27,
         weekDay: 6,
     });

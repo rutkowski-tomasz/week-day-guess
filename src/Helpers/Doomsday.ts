@@ -21,6 +21,8 @@ export interface DoomsdayBreakdown {
     twelves: number;
     remainder: number;
     leapYears: number;
+    /** The five numbers to add up, in the order they are calculated */
+    offsets: number[];
     sum: number;
     /** Resulting day of the week, 0 is Sunday */
     weekDay: number;
@@ -44,7 +46,8 @@ export const getDoomsdayBreakdown = (date: Date): DoomsdayBreakdown => {
     const remainder = yearOfCentury % 12;
     const leapYears = Math.floor(remainder / 4);
 
-    const sum = dayOffset + centuryOffset + twelves + remainder + leapYears;
+    const offsets = [dayOffset, centuryOffset, twelves, remainder, leapYears];
+    const sum = offsets.reduce((total, offset) => total + offset, 0);
 
     return {
         referenceDay,
@@ -57,6 +60,7 @@ export const getDoomsdayBreakdown = (date: Date): DoomsdayBreakdown => {
         twelves,
         remainder,
         leapYears,
+        offsets,
         sum,
         weekDay: sum % 7,
     };

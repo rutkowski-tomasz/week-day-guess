@@ -1,0 +1,63 @@
+:root {
+  --cobalt: #2138e0;
+  --deep-cobalt: #1a2dc4;
+  --white: #fff;
+  --blush: #ffb3a7;
+  --marker: #ffe14d;
+
+  // One color per number of the sum, shared by the planner and the breakdown
+  --offset-0: #ffffff;
+  --offset-1: #4fe08c;
+  --offset-2: #ffa6dc;
+  --offset-3: #c8f560;
+  --offset-4: #74dcff;
+
+  --display: 'League Gothic', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', 'Trebuchet MS', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Lines are drawn by uncovering them, which also works when they are stretched to the length of a name
+@keyframes reveal {
+  from {
+    clip-path: inset(-20% 120% -20% -20%);
+  }
+
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+
+@for $i from 0 through 4 {
+  .offset-#{$i} {
+    --offset-color: var(--offset-#{$i});
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
