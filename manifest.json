@@ -1,6 +1,7 @@
 {
-  "short_name": "Guess the week day",
-  "name": "App that helps you to learn how to guess the day of the week of any date",
+  "short_name": "Guess the weekday",
+  "name": "Guess the weekday",
+  "description": "Learn to work out the weekday of any date in your head.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#2138e0",
+  "background_color": "#2138e0"
 }
