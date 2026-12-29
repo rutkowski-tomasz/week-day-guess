@@ -1,52 +1,57 @@
-import React from 'react';
 import './Breakdown.scss';
-import { formatDayMonth } from "../Helpers/DateHelpers";
-import { getDoomsdayBreakdown } from "../Helpers/Doomsday";
+import { formatDayMonth, formatWeekDay } from '../Helpers/DateHelpers';
+import { getDoomsdayBreakdown } from '../Helpers/Doomsday';
 
 interface BreakdownProps {
-    hasGuessed: boolean;
-    dateToGuess: Date;
+    date: Date;
 }
 
-function Breakdown({ hasGuessed, dateToGuess }: BreakdownProps) {
-    const month = dateToGuess.getMonth();
+const describeDifference = (difference: number, reference: string): string => {
+    if (difference === 0) {
+        return `reference date ${reference}`;
+    }
+
+    const days = Math.abs(difference);
+    return `${days} ${days === 1 ? 'day' : 'days'} ${difference > 0 ? 'after' : 'before'} ${reference}`;
+};
+
+function Breakdown({ date }: BreakdownProps) {
+    const month = date.getMonth();
     const {
         referenceDay, dayDifference, dayOffset,
         century, centuryReference, centuryOffset,
         yearOfCentury, twelves, remainder, leapYears,
         sum, weekDay,
-    } = getDoomsdayBreakdown(dateToGuess);
+    } = getDoomsdayBreakdown(date);
 
-    return <div className={`breakdown ${hasGuessed ? 'guessed' : ''}`}>
-        {hasGuessed ?
-            <div className="breakdown-content">
-                <div className="entry">
-                    <div className="element">{formatDayMonth(dateToGuess.getDate(), month)} is </div>
-                    <div className="value"><b>+{dayOffset}</b> ({dayDifference > 0 ? '+' + dayDifference : dayDifference}) to {formatDayMonth(referenceDay, month)}</div>
-                </div>
-                <div className="entry">
-                    <div className="element">{century} is </div>
-                    <div className="value"><b>+{centuryOffset}</b> same as {centuryReference}</div>
-                </div>
-                <div className="entry">
-                    <div className="element">{yearOfCentury} has </div>
-                    <div className="value"><b>+{twelves}</b> twelve years</div>
-                </div>
-                <div className="entry">
-                    <div className="element">{yearOfCentury} has </div>
-                    <div className="value"><b>+{remainder}</b> rest from twelve division</div>
-                </div>
-                <div className="entry">
-                    <div className="element">{remainder} has </div>
-                    <div className="value"><b>+{leapYears}</b> leap years</div>
-                </div>
-                <div className="entry sum">
-                    <div className="element">&nbsp;</div>
-                    <div className="value"><b>{sum > 0 ? '+' + sum : sum}</b> ({weekDay})</div>
-                </div>
-            </div>
-            : null}
-    </div>
+    const rows: [label: string, offset: number, description: string][] = [
+        [`${formatDayMonth(date.getDate(), month)} is`, dayOffset, describeDifference(dayDifference, formatDayMonth(referenceDay, month))],
+        [`${century} is`, centuryOffset, century === centuryReference ? 'century offset' : `same as ${centuryReference}`],
+        [`${yearOfCentury} has`, twelves, twelves === 1 ? 'full twelve' : 'full twelves'],
+        [`${yearOfCentury} has`, remainder, remainder === 1 ? 'year left over' : 'years left over'],
+        [`${remainder} has`, leapYears, leapYears === 1 ? 'leap year' : 'leap years'],
+    ];
+
+    return (
+        <table className="breakdown" aria-label="Calculation breakdown">
+            <tbody>
+                {rows.map(([label, offset, description], i) => (
+                    <tr key={i}>
+                        <th scope="row">{label}</th>
+                        <td className="offset">+{offset}</td>
+                        <td>{description}</td>
+                    </tr>
+                ))}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th scope="row">Sum is</th>
+                    <td className="offset">+{sum}</td>
+                    <td>{sum} mod 7 = {weekDay}, <b>{formatWeekDay(weekDay)}</b></td>
+                </tr>
+            </tfoot>
+        </table>
+    );
 }
 
 export default Breakdown;

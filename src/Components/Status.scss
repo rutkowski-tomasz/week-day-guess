@@ -4,7 +4,8 @@
   font-size: 22px;
   font-weight: 200;
   text-align: center;
-  min-height: 64px;
+  line-height: 1.2;
+  min-height: 3.6em; // Room for three lines, so the buttons don't move
 
   @media (min-width: $smBreakpoint) {
     min-height: 32px;

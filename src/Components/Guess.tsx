@@ -1,27 +1,29 @@
-import React from 'react';
-
-import {Button} from "primereact/button";
-import { formatWeekDay } from "../Helpers/DateHelpers";
+import { Button } from 'primereact/button';
+import { formatWeekDay } from '../Helpers/DateHelpers';
 import './Guess.scss';
 
 interface GuessProps {
     hasGuessed: boolean;
     onGenerateNewGuess: () => void;
-    onGuess: (x: number) => void;
+    onGuess: (day: number) => void;
 }
 
 function Guess({ hasGuessed, onGenerateNewGuess, onGuess }: GuessProps) {
+    if (hasGuessed) {
+        return (
+            <div className="buttons">
+                <Button label="New guess" onClick={onGenerateNewGuess} />
+            </div>
+        );
+    }
 
-    return hasGuessed
-        ? <div className="buttons">
-            <Button label="New guess" onClick={() => onGenerateNewGuess()} />
+    return (
+        <div className="buttons week-days">
+            {[...Array(7)].map((_, day) => (
+                <Button key={day} label={formatWeekDay(day)} onClick={() => onGuess(day)} />
+            ))}
         </div>
-        : <div className="buttons">
-            {[...Array(7)].map((_, i) =>
-                <Button key={i} label={formatWeekDay(i)} onClick={() => onGuess(i)} />
-            )}
-        </div>
-    ;
+    );
 }
 
 export default Guess;

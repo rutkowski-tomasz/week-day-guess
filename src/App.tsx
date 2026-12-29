@@ -1,52 +1,45 @@
-import React from 'react';
+import { useRef, useState } from 'react';
+import 'primereact/resources/themes/lara-light-indigo/theme.css';
+import 'primereact/resources/primereact.min.css';
 import './App.scss';
-
-import "primereact/resources/themes/lara-light-indigo/theme.css";
-import "primereact/resources/primereact.min.css";
-import "primeicons/primeicons.css";
-import {useState} from "react";
-import Breakdown from "./Components/Breakdown";
-import { formatDate, generateDate } from "./Helpers/DateHelpers";
-import Guess from "./Components/Guess";
-import Status from "./Components/Status";
+import Breakdown from './Components/Breakdown';
+import Guess from './Components/Guess';
+import Status, { GuessResult } from './Components/Status';
+import { formatDate, generateDate } from './Helpers/DateHelpers';
 
 function App() {
-  const [dateToGuess, setDateToGuess] = useState(generateDate());
-  const [guessedDay, setGuessedDay] = useState<number | null>(null);
-  const [startGuessingTime, setStartGuessingTime] = useState(new Date().getTime());
+    const [date, setDate] = useState(() => generateDate());
+    const [startTime, setStartTime] = useState(() => Date.now());
+    const [guess, setGuess] = useState<GuessResult | null>(null);
+    const dateRef = useRef<HTMLDivElement>(null);
 
-  const onGuess = (day: number): void => {
-    setGuessedDay(day);
-  };
+    const onGuess = (day: number) => {
+        setGuess({ day, seconds: Math.floor((Date.now() - startTime) / 1000) });
+    };
 
-  const onGenerateNewGuess = () => {
-    setStartGuessingTime(new Date().getTime());
-    setDateToGuess(generateDate());
-    setGuessedDay(null);
-  };
+    const onGenerateNewGuess = () => {
+        setDate(generateDate());
+        setStartTime(Date.now());
+        setGuess(null);
+        // Scrolls the new date into view and lets screen readers announce it
+        dateRef.current?.focus();
+    };
 
-  return (
-      <div className="app-wrapper">
-        <div className="app">
-          <div className="call-to-action">What was the day of the week for this date?</div>
-          <div className="date-to-guess" data-testid="date-to-guess">{formatDate(dateToGuess)}</div>
-          <Status
-            guessedDay={guessedDay}
-            dateToGuess={dateToGuess}
-            startGuessingTime={startGuessingTime}
-          />
-          <Guess
-              hasGuessed={guessedDay !== null}
-              onGenerateNewGuess={onGenerateNewGuess}
-              onGuess={(day) => onGuess(day)}
-          />
-          <Breakdown
-              hasGuessed={guessedDay !== null}
-              dateToGuess={dateToGuess}
-          />
-        </div>
-      </div>
-  );
+    return (
+        <main className="app">
+            <h1 className="call-to-action">What day of the week is this date?</h1>
+            <div className="date-to-guess" data-testid="date-to-guess" ref={dateRef} tabIndex={-1}>
+                {formatDate(date)}
+            </div>
+            <Status date={date} guess={guess} />
+            <Guess
+                hasGuessed={guess !== null}
+                onGenerateNewGuess={onGenerateNewGuess}
+                onGuess={onGuess}
+            />
+            {guess !== null && <Breakdown date={date} />}
+        </main>
+    );
 }
 
 export default App;

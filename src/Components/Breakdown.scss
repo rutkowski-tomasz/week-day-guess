@@ -1,35 +1,30 @@
-@import "../Styles/variables";
-
 .breakdown {
-  margin-top: 2rem;
-  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  line-height: 1.5;
 
-  &.guessed {
-    height: calc(252px - 63px);
+  th,
+  td {
+    padding: 0 0.75rem 0 0;
+    text-align: left;
+    vertical-align: top;
   }
 
-  @media (min-width: $smBreakpoint) {
-    height: 144px !important;
+  td:last-child {
+    padding-right: 0;
   }
-}
 
-.breakdown-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
 
-  .entry {
-    height: 24px;
-    display: flex;
+  .offset {
+    font-weight: 700;
+    text-align: right;
+  }
 
-    .element {
-      flex: 0 60px;
-    }
-    .value {
-      flex: 0 240px;
-    }
-    &.sum {
-      border-top: 1px solid rgba(0, 0, 0, 0.2);
-    }
+  tfoot {
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
   }
 }

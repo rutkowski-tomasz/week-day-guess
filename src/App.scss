@@ -1,26 +1,16 @@
 @import "./Styles/variables";
 
-.app-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  padding: 2rem 0;
-  align-items: center;
-
-  @media (min-width: $smBreakpoint) {
-    align-items: center;
-  }
-}
-
 .app {
   display: flex;
   flex-direction: column;
-  width: calc(100% - 4rem);
-  max-width: 900px;
   align-items: center;
+  max-width: calc(900px + 3rem); // 900px of content plus the side padding
+  margin: 0 auto;
+  // Anchored to the top, so the date stays in place when the breakdown appears
+  padding: clamp(1.5rem, 12vh, 8rem) 1.5rem 1.5rem;
 
   .call-to-action {
+    margin: 0;
     font-size: 24px;
     font-weight: 200;
     text-align: center;
