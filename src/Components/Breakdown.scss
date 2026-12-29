@@ -1,4 +1,7 @@
 .breakdown {
+  // The explanations are positioned in the list and use its full width
+  position: relative;
+  align-self: stretch;
   margin: 0;
   padding: 0;
   list-style: none;

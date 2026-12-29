@@ -1,0 +1,101 @@
+// Used inside of a sentence, but holds a whole block of explanation
+.term-container {
+  display: inline;
+}
+
+.term {
+  // Easier to tap without changing the line
+  margin: -0.15em 0;
+  padding: 0.15em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dashed currentColor;
+  text-underline-offset: 0.22em;
+  cursor: help;
+
+  // Stays clickable above its own explanation
+  &[aria-expanded='true'] {
+    position: relative;
+    z-index: 2;
+  }
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 0;
+  }
+}
+
+.explanation {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 21em;
+  padding: 0.8em;
+  background: var(--white);
+  color: var(--cobalt);
+  font-weight: 400;
+
+  // Keeps the explanation open while the mouse moves to it
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -8px 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .title {
+    margin-bottom: 0.3em;
+    font-weight: 700;
+  }
+
+  .equation {
+    white-space: nowrap;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    margin: 0.5em 0 0.6em;
+    text-align: center;
+  }
+
+  dl > div {
+    padding: 0.3em 0 0.35em;
+  }
+
+  // Six dates in a row need more room than the smallest screens have
+  @media (max-width: 19rem) {
+    .compact {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .current {
+    background: var(--marker);
+  }
+
+  dt {
+    font-size: 0.9em;
+    line-height: 1.2;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 2.1em;
+    line-height: 1.1;
+  }
+
+  // For values that are too long for the usual size
+  .compact dd {
+    font-size: 1.5em;
+  }
+}
