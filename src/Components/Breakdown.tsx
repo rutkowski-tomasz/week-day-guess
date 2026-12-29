@@ -1,6 +1,8 @@
+import { ReactNode } from 'react';
 import { formatDayMonth, formatMonth, formatWeekDay } from '../Helpers/DateHelpers';
 import { DoomsdayBreakdown } from '../Helpers/Doomsday';
 import { DAYS_COUNT } from '../Helpers/WheelGeometry';
+import KeyCenturies from './KeyCenturies';
 import './Breakdown.scss';
 
 interface BreakdownProps {
@@ -26,8 +28,13 @@ const describeDay = (date: Date, { referenceDay, dayDifference, dayOffset }: Doo
     return `${pluralize(Math.abs(dayDifference), 'day')} ${direction} ${keyDate}, ${monthName}'s key date${correction}`;
 };
 
-const describeCentury = ({ century, centuryReference, centuryOffset }: DoomsdayBreakdown): string =>
-    `The ${century}s start at ${centuryOffset}${century === centuryReference ? '' : `, like the ${centuryReference}s`}`;
+const describeCentury = (breakdown: DoomsdayBreakdown): ReactNode => {
+    const { century, centuryReference, centuryOffset } = breakdown;
+
+    return century === centuryReference
+        ? <>The <KeyCenturies breakdown={breakdown}>{century}s</KeyCenturies> start at {centuryOffset}</>
+        : <>The {century}s start at {centuryOffset}, <KeyCenturies breakdown={breakdown}>like the {centuryReference}s</KeyCenturies></>;
+};
 
 const describeTwelves = ({ yearOfCentury, twelves }: DoomsdayBreakdown): string => {
     if (twelves === 0) {
@@ -80,12 +87,12 @@ function Breakdown({ date, breakdown }: BreakdownProps) {
             {descriptions.map((description, i) => (
                 <li key={i}>
                     <span className={`number offset-${i}`}>+{breakdown.offsets[i]}</span>{' '}
-                    <span className="description">{description}</span>
+                    <div className="description">{description}</div>
                 </li>
             ))}
             <li className="sum">
                 <span className="number">{breakdown.sum}</span>{' '}
-                <span className="description">{describeSum(breakdown)}</span>
+                <div className="description">{describeSum(breakdown)}</div>
             </li>
         </ol>
     );

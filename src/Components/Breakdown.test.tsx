@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { getDoomsdayBreakdown } from '../Helpers/Doomsday';
 import Breakdown from './Breakdown';
 
@@ -49,4 +50,39 @@ test('describes sums that end on Sunday', () => {
 
 test('describes whole weeks that end on Sunday', () => {
     expect(getSteps(new Date(2024, 0, 7)).pop()).toBe('7 1 week after Sunday is Sunday again');
+});
+
+describe('key centuries', () => {
+    const renderCentury = (year: number) => {
+        const date = new Date(year, 0, 1);
+        render(<Breakdown date={date} breakdown={getDoomsdayBreakdown(date)} />);
+        return screen.getByRole('button');
+    };
+
+    test('explains which key century to use', () => {
+        const term = renderCentury(1482);
+        expect(term).toHaveTextContent('like the 2200s');
+        expect(term).toHaveAttribute('aria-expanded', 'false');
+
+        userEvent.click(term);
+
+        expect(term).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getAllByRole('term').map((item) => item.textContent)).toEqual(['2000s', '2100s', '2200s', '2300s']);
+        expect(screen.getAllByRole('definition').map((item) => item.textContent)).toEqual(['2', '0', '5', '3']);
+        expect(screen.getByText(/The numbers repeat every 400 years/)).toHaveTextContent('400 years: 1400 + 800 = 2200.');
+    });
+
+    test('is also available for a key century itself', () => {
+        userEvent.click(renderCentury(2024));
+        expect(screen.getByText('The numbers repeat every 400 years.')).toBeInTheDocument();
+    });
+
+    test.each([
+        ['another click', () => userEvent.click(screen.getByRole('button'))],
+        ['the Escape key', () => userEvent.keyboard('{esc}')],
+    ])('closes with %s', (_, close) => {
+        userEvent.click(renderCentury(1482));
+        close();
+        expect(screen.queryByText('Key centuries to remember')).not.toBeInTheDocument();
+    });
 });

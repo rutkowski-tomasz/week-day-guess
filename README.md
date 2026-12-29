@@ -27,7 +27,7 @@ The app draws the same sum on a wheel: count clockwise from Sunday, and every fu
 For a date before the key date, count backwards and add weeks until the number is not negative: 1.01.2024 is 3 days before 4.01, and -3 plus a week = **4**.
 
 - **Key dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
-- **Centuries**: the 2000s start at 2, the 2100s at 0, the 2200s at 5 and the 2300s at 3, and the pattern repeats every 400 years
+- **Key centuries**: the 2000s start at 2, the 2100s at 0, the 2200s at 5 and the 2300s at 3, and the pattern repeats every 400 years
 
 All dates use the Gregorian calendar, including those before its introduction in 1582.
 

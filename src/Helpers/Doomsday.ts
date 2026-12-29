@@ -6,6 +6,9 @@ const REFERENCE_DAYS = [3, 28, 14, 4, 9, 6, 11, 8, 5, 10, 7, 12];
 // Doomsday of the years 2000, 2100, 2200 and 2300; the pattern repeats every 400 years
 const CENTURY_OFFSETS = [2, 0, 5, 3];
 
+/** The centuries worth remembering, all others match one of them */
+export const KEY_CENTURIES = CENTURY_OFFSETS.map((offset, i) => ({ century: 2000 + i * 100, offset }));
+
 export interface DoomsdayBreakdown {
     /** Day of the month used as the reference point */
     referenceDay: number;
@@ -39,8 +42,7 @@ export const getDoomsdayBreakdown = (date: Date): DoomsdayBreakdown => {
     const yearOfCentury = year % 100;
     const century = year - yearOfCentury;
     const centuryIndex = (century / 100) % 4;
-    const centuryReference = 2000 + centuryIndex * 100;
-    const centuryOffset = CENTURY_OFFSETS[centuryIndex];
+    const { century: centuryReference, offset: centuryOffset } = KEY_CENTURIES[centuryIndex];
 
     const twelves = Math.floor(yearOfCentury / 12);
     const remainder = yearOfCentury % 12;

@@ -22,6 +22,7 @@
   }
 
   .description {
+    position: relative;
     padding: 0.45rem 0;
     line-height: 1.35;
   }
@@ -31,6 +32,17 @@
 
     .number {
       box-shadow: inset 0 3px var(--pink);
+    }
+  }
+
+  // Gives the explanation the full width of the list on very small screens
+  @media (max-width: 22rem) {
+    li {
+      position: relative;
+    }
+
+    .description {
+      position: static;
     }
   }
 }

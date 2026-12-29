@@ -61,7 +61,7 @@ describe('with 23.12.1482 (Saturday)', () => {
         userEvent.click(screen.getByText('Friday'));
 
         expect(screen.getByRole('status')).toHaveTextContent('not Monday');
-        expect(screen.getAllByRole('button')).toHaveLength(1);
+        expect(screen.queryByRole('button', { name: 'Friday' })).not.toBeInTheDocument();
     });
 
     test('starts over with a new date', () => {

@@ -1,0 +1,86 @@
+// Used inside of a sentence, but holds a whole block of explanation
+.key-centuries {
+  display: inline;
+
+  .term {
+    // Stays clickable above the explanation
+    position: relative;
+    z-index: 2;
+    // Easier to tap without changing the line
+    margin: -0.15em 0;
+    padding: 0.15em 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline dashed currentColor;
+    text-underline-offset: 0.22em;
+    cursor: help;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 0;
+    }
+  }
+
+  // Positioned by the description, so it is as wide as its column
+  .explanation {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.35em);
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 21em;
+    padding: 0.8em 0.9em;
+    background: var(--paper);
+    color: var(--green);
+  }
+
+  // Keeps the explanation open while the mouse moves down to it
+  .explanation::before {
+    content: '';
+    position: absolute;
+    inset: -0.8em 0 100%;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .equation {
+    white-space: nowrap;
+  }
+
+  .title {
+    font-weight: 700;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0.5em 0 0.6em;
+    text-align: center;
+  }
+
+  dl > div {
+    padding: 0.3em 0 0.35em;
+  }
+
+  .current {
+    background: var(--tangerine);
+  }
+
+  dt {
+    font-size: 0.9em;
+    line-height: 1.2;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.6em;
+    line-height: 1.1;
+  }
+}
