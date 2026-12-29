@@ -22,7 +22,7 @@ test('counts backwards from a later key date', () => {
 test('uses singular forms and leaves out weeks when there are none', () => {
     expect(getSteps(new Date(2117, 2, 15))).toEqual([
         "+1 1 day after 14.03, March's key date",
-        '+0 The 2100s start at 0',
+        '+0 The 2100s start at 0, like the 1700s',
         '+1 1 twelve fits into 17',
         '+5 5 years remain',
         '+1 1 of those 5 is a leap year',
@@ -33,7 +33,7 @@ test('uses singular forms and leaves out weeks when there are none', () => {
 test('describes years below twelve', () => {
     expect(getSteps(new Date(2101, 2, 28))).toEqual([
         "+0 14 days after 14.03, March's key date, minus 2 weeks",
-        '+0 The 2100s start at 0',
+        '+0 The 2100s start at 0, like the 1700s',
         '+0 No twelves fit into 1',
         '+1 1 year remains',
         '+0 No leap years among them',
@@ -93,10 +93,15 @@ describe('explanations', () => {
     });
 
     test('lists the key centuries', () => {
-        const explanation = openTerm(december, 'like the 2200s');
-        expect(getTable(explanation)).toEqual(['2000s 2', '2100s 0', '2200s 5', '2300s 3']);
-        expect(getCurrent(explanation)).toBe('2200s5');
-        expect(explanation).toHaveTextContent('key dates in 1400: 5 is Friday. It repeats every 400 years: 1400 + 800 = 2200.');
+        const explanation = openTerm(december, 'like the 1800s');
+        expect(getTable(explanation)).toEqual(['1700s 0', '1800s 5', '1900s 3', '2000s 2']);
+        expect(getCurrent(explanation)).toBe('1800s5');
+        expect(explanation).toHaveTextContent('key dates in 1400: 5 is Friday. It repeats every 400 years: 1400 + 400 = 1800.');
+    });
+
+    test('counts back to the key century of a later one', () => {
+        const explanation = openTerm(new Date(2222, 1, 22), 'like the 1800s');
+        expect(explanation).toHaveTextContent('It repeats every 400 years: 2200 - 400 = 1800.');
     });
 
     test('lists the key centuries for a key century itself', () => {

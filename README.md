@@ -16,7 +16,7 @@ Add up five small numbers, here for 23.12.1482:
 | Step | Example |
 | --- | --- |
 | Days from the month's key date | 23.12 is 11 days after 12.12, minus a week = **4** |
-| Starting number of the century | The 1400s start at **5**, like the 2200s |
+| Starting number of the century | The 1400s start at **5**, like the 1800s |
 | Twelves in the last two digits of the year | **6** twelves fit into 82 |
 | Years that remain | 82 - 6 × 12 = **10** |
 | Leap years among them, one for every full four | **2** of those 10 |
@@ -27,7 +27,7 @@ The app counts the same sum on a wall planner: start after Sunday, fill in a day
 For a date before the key date, count backwards and add weeks until the number is not negative: 1.01.2024 is 3 days before 4.01, and -3 plus a week = **4**.
 
 - **Key dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
-- **Key centuries**: the 2000s start at 2, the 2100s at 0, the 2200s at 5 and the 2300s at 3, and the pattern repeats every 400 years
+- **Key centuries**: the 1700s start at 0, the 1800s at 5, the 1900s at 3 and the 2000s at 2, and the pattern repeats every 400 years
 
 All dates use the Gregorian calendar, including those before its introduction in 1582.
 

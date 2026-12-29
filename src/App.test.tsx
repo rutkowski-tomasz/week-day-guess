@@ -43,7 +43,7 @@ describe('with 23.12.1482 (Saturday)', () => {
         expect(screen.getByRole('status')).toHaveTextContent("It's Saturday, not Monday. Answered in 1 second.");
         expect(getSteps()).toEqual([
             "+4 11 days after 12.12, December's key date, minus a week",
-            '+5 The 1400s start at 5, like the 2200s',
+            '+5 The 1400s start at 5, like the 1800s',
             '+6 6 twelves fit into 82',
             '+10 10 years remain',
             '+2 2 of those 10 are leap years',

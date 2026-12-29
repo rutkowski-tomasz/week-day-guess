@@ -96,7 +96,7 @@ export const KeyCenturies = ({ children, breakdown: { century, centuryReference,
                     The number is the weekday of the key dates in {century}: {centuryOffset} is {formatWeekDay(centuryOffset)}.
                     It repeats every 400 years
                     {century !== centuryReference && (
-                        <>: <Equation>{century} + {centuryReference - century} = {centuryReference}</Equation></>
+                        <>: <Equation>{century} {century < centuryReference ? '+' : '-'} {Math.abs(centuryReference - century)} = {centuryReference}</Equation></>
                     )}.
                 </p>
             </>

@@ -19,7 +19,7 @@ test('breaks down each step of the calculation', () => {
         dayDifference: 11,
         dayOffset: 4,
         century: 1400,
-        centuryReference: 2200,
+        centuryReference: 1800,
         centuryOffset: 5,
         yearOfCentury: 82,
         twelves: 6,
@@ -48,6 +48,12 @@ describe.each([...Array(12)].map((_, i) => 1200 + i * 100))('facts used by the e
             const weekDays = [...Array(12)].map((_, month) => new Date(year, month, getKeyDay(year, month)).getDay());
             expect(new Set(weekDays).size).toBe(1);
         });
+    });
+
+    test('the key century is a multiple of 400 years away', () => {
+        const { centuryReference } = getDoomsdayBreakdown(new Date(century, 5, 1));
+        expect([1700, 1800, 1900, 2000]).toContain(centuryReference);
+        expect(Math.abs(centuryReference - century) % 400).toBe(0);
     });
 
     test('the number of the century is the weekday of the key dates in its first year', () => {
