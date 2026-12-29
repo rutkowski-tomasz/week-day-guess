@@ -1,0 +1,48 @@
+:root {
+  --pink: #f4a6c0;
+  --green: #0c3b2e;
+  --paper: #fff7ec;
+  --canary: #ffcf33;
+  --tangerine: #ff7b3a;
+  --sky: #86cdf5;
+  --lilac: #c9a6ff;
+
+  --display: 'Ultra', 'Rockwell Extra Bold', serif;
+  --text: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--pink);
+  color: var(--green);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// One color per number of the sum, shared by the wheel and the breakdown
+.offset-0 { --offset-color: var(--paper); }
+.offset-1 { --offset-color: var(--tangerine); }
+.offset-2 { --offset-color: var(--sky); }
+.offset-3 { --offset-color: var(--canary); }
+.offset-4 { --offset-color: var(--lilac); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

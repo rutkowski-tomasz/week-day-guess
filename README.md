@@ -22,6 +22,8 @@ Add up these numbers, here for 23.12.1482:
 | Leap years in the years left over | 10 has **2** |
 | Sum mod 7, where 0 is Sunday | 27 mod 7 = 6, **Saturday** |
 
+The app draws the same sum on a wheel: count the steps clockwise from Sunday and every full turn is a whole week.
+
 For a date before the reference date, subtract the days instead and add 7 until the result is not negative: 1.01.2024 is 3 days before 4.01, -3 + 7 = **4**.
 
 - **Reference dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
@@ -35,11 +37,11 @@ A random date between 1200 and 2300 is picked:
 
 ![Guess](/showcase/guess.png "Guess")
 
-Calculate which day of the week it is and pick your answer:
+Work out which day of the week it is and pick it on the wheel:
 
 ![Correct response](/showcase/correct.png "Correct response")
 
-The breakdown shows how you could have calculated it yourself. It is also displayed after an incorrect answer:
+Your sum winds round the wheel, one color per number, and lands on the correct day. This also happens after an incorrect answer:
 
 ![Incorrect response](/showcase/incorrect.png "Incorrect response")
 

@@ -1,28 +1,108 @@
-@import "./Styles/variables";
-
 .app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: calc(900px + 3rem); // 900px of content plus the side padding
-  margin: 0 auto;
-  // Anchored to the top, so the date stays in place when the breakdown appears
-  padding: clamp(1.5rem, 12vh, 8rem) 1.5rem 1.5rem;
+  // Leaves room for the question above and the button below, but never gets tiny
+  --dial: min(100vw - 2rem, max(18rem, 100vh - 14rem), 40rem);
+  --headline: clamp(1.2rem, var(--dial) * 0.068, 2.5rem);
 
-  .call-to-action {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--dial);
+  justify-content: center;
+  min-height: 100vh;
+  align-content: start;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.prompt {
+  // Room for two lines of headline and one of text, so the wheel doesn't move after answering
+  min-height: calc(var(--headline) * 2.2 + 2.2rem);
+  margin-bottom: 0.75rem;
+
+  p {
     margin: 0;
-    font-size: 24px;
-    font-weight: 200;
-    text-align: center;
   }
 
-  .date-to-guess {
-    margin: 1rem 0 0.5rem;
-    font-size: 48px;
-    font-weight: 600;
+  .headline {
+    margin: 0 0 0.4rem;
+    font-family: var(--display);
+    font-size: var(--headline);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+}
 
-    @media (min-width: $smBreakpoint) {
-      margin-bottom: 3rem;
-    }
+.date-to-guess {
+  outline: none;
+  font-family: var(--display);
+  font-size: calc(var(--dial) * 0.132);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-align: center;
+
+  span {
+    display: block;
+  }
+}
+
+.solution {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.new-date {
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--canary);
+    color: var(--green);
+  }
+
+  &:focus-visible {
+    outline: 4px solid var(--green);
+    outline-offset: 4px;
+  }
+}
+
+// Wheel beside the text once the window is clearly wider than tall
+@media (min-aspect-ratio: 5/4) {
+  .app {
+    --dial: min(100vh - 2.5rem, 54vw, 75rem);
+    --headline: clamp(1.3rem, 3.6vw, 3.25rem);
+
+    grid-template-columns: var(--dial) minmax(0, 27rem);
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 5vw, 6rem);
+    align-content: stretch;
+    padding-bottom: 1.25rem;
+  }
+
+  .wheel {
+    grid-area: 1 / 1 / -1 / 2;
+    // Centered in the window and kept there while a long solution scrolls
+    position: sticky;
+    top: calc((100vh - var(--dial)) / 2);
+    align-self: start;
+    margin-top: calc((100vh - var(--dial)) / 2 - 1.25rem);
+  }
+
+  .prompt {
+    grid-area: 2 / 2;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .solution {
+    grid-area: 3 / 2;
   }
 }

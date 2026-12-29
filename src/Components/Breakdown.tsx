@@ -1,56 +1,69 @@
-import './Breakdown.scss';
 import { formatDayMonth, formatWeekDay } from '../Helpers/DateHelpers';
-import { getDoomsdayBreakdown } from '../Helpers/Doomsday';
+import { DoomsdayBreakdown } from '../Helpers/Doomsday';
+import { DAYS_COUNT } from '../Helpers/WheelGeometry';
+import './Breakdown.scss';
 
 interface BreakdownProps {
     date: Date;
+    breakdown: DoomsdayBreakdown;
 }
 
-const describeDifference = (difference: number, reference: string): string => {
+const pluralize = (count: number, singular: string, plural = `${singular}s`): string =>
+    `${count} ${count === 1 ? singular : plural}`;
+
+const describeDay = (day: string, referenceDay: string, difference: number, offset: number): string => {
     if (difference === 0) {
-        return `reference date ${reference}`;
+        return `${day} is the reference date of its month`;
     }
 
-    const days = Math.abs(difference);
-    return `${days} ${days === 1 ? 'day' : 'days'} ${difference > 0 ? 'after' : 'before'} ${reference}`;
+    const wholeWeeks = offset - difference;
+    const correction = wholeWeeks === 0 ? '' : `, ${wholeWeeks > 0 ? 'plus' : 'minus'} ${Math.abs(wholeWeeks)}`;
+    return `${day} is ${pluralize(Math.abs(difference), 'day')} ${difference > 0 ? 'after' : 'before'} ${referenceDay}${correction}`;
 };
 
-function Breakdown({ date }: BreakdownProps) {
+const describeSum = (sum: number, weekDay: number): string => {
+    const turns = Math.floor(sum / DAYS_COUNT);
+    const day = formatWeekDay(weekDay);
+
+    if (turns === 0) {
+        return weekDay === 0 ? 'No steps, so it stays on Sunday' : `${pluralize(sum, 'step')} from Sunday to ${day}`;
+    }
+
+    return weekDay === 0
+        ? `${pluralize(turns, 'full turn')} from Sunday, back to Sunday`
+        : `${pluralize(turns, 'full turn')} from Sunday, then ${weekDay} more to ${day}`;
+};
+
+function Breakdown({ date, breakdown }: BreakdownProps) {
     const month = date.getMonth();
     const {
         referenceDay, dayDifference, dayOffset,
-        century, centuryReference, centuryOffset,
-        yearOfCentury, twelves, remainder, leapYears,
-        sum, weekDay,
-    } = getDoomsdayBreakdown(date);
+        century, centuryReference, yearOfCentury,
+        twelves, remainder, leapYears,
+        offsets, sum, weekDay,
+    } = breakdown;
 
-    const rows: [label: string, offset: number, description: string][] = [
-        [`${formatDayMonth(date.getDate(), month)} is`, dayOffset, describeDifference(dayDifference, formatDayMonth(referenceDay, month))],
-        [`${century} is`, centuryOffset, century === centuryReference ? 'century offset' : `same as ${centuryReference}`],
-        [`${yearOfCentury} has`, twelves, twelves === 1 ? 'full twelve' : 'full twelves'],
-        [`${yearOfCentury} has`, remainder, remainder === 1 ? 'year left over' : 'years left over'],
-        [`${remainder} has`, leapYears, leapYears === 1 ? 'leap year' : 'leap years'],
+    const descriptions = [
+        describeDay(formatDayMonth(date.getDate(), month), formatDayMonth(referenceDay, month), dayDifference, dayOffset),
+        century === centuryReference ? `The ${century}s always add this` : `The ${century}s add the same as the ${centuryReference}s`,
+        `${yearOfCentury} holds ${pluralize(twelves, 'twelve')}`,
+        `${pluralize(remainder, 'year is', 'years are')} left over`,
+        `${remainder} holds ${pluralize(leapYears, 'leap year')}`,
     ];
 
     return (
-        <table className="breakdown" aria-label="Calculation breakdown">
-            <tbody>
-                {rows.map(([label, offset, description], i) => (
-                    <tr key={i}>
-                        <th scope="row">{label}</th>
-                        <td className="offset">+{offset}</td>
-                        <td>{description}</td>
-                    </tr>
-                ))}
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th scope="row">Sum is</th>
-                    <td className="offset">+{sum}</td>
-                    <td>{sum} mod 7 = {weekDay}, <b>{formatWeekDay(weekDay)}</b></td>
-                </tr>
-            </tfoot>
-        </table>
+        <ol className="breakdown" aria-label="How to work it out">
+            {descriptions.map((description, i) => (
+                <li key={i}>
+                    <span className={`number offset-${i}`}>+{offsets[i]}</span>{' '}
+                    <span className="description">{description}</span>
+                </li>
+            ))}
+            <li className="sum">
+                <span className="number">{sum}</span>{' '}
+                <span className="description">{describeSum(sum, weekDay)}</span>
+            </li>
+        </ol>
     );
 }
 

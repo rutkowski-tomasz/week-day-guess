@@ -7,25 +7,20 @@ export interface GuessResult {
 }
 
 interface StatusProps {
-    date: Date;
+    weekDay: number;
     guess: GuessResult | null;
 }
 
-function Status({ date, guess }: StatusProps) {
-    const getStatus = () => {
-        if (guess === null) {
-            return null;
-        }
+function Status({ weekDay, guess }: StatusProps) {
+    const getStatus = ({ day, seconds }: GuessResult) => {
+        const time = `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
 
-        const correctDay = <b>{formatWeekDay(date.getDay())}</b>;
-        const time = `guess took ${guess.seconds} ${guess.seconds === 1 ? 'second' : 'seconds'}`;
-
-        return guess.day === date.getDay()
-            ? <div className="correct">Correct, it's {correctDay}, {time}</div>
-            : <div className="incorrect">Incorrect, it's {correctDay}, not {formatWeekDay(guess.day)}, {time}</div>;
+        return day === weekDay
+            ? <><p className="headline">Yes, it's {formatWeekDay(weekDay)}.</p> <p>You took {time}.</p></>
+            : <><p className="headline">No, it's {formatWeekDay(weekDay)}.</p> <p>You picked {formatWeekDay(day)} after {time}.</p></>;
     };
 
-    return <div className="status" role="status">{getStatus()}</div>;
+    return <div className="status" role="status">{guess && getStatus(guess)}</div>;
 }
 
 export default Status;

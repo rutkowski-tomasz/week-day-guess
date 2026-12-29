@@ -1,30 +1,36 @@
 .breakdown {
-  margin-top: 1rem;
-  border-collapse: collapse;
-  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-  th,
-  td {
-    padding: 0 0.75rem 0 0;
-    text-align: left;
-    vertical-align: top;
+  li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    column-gap: 0.875rem;
   }
 
-  td:last-child {
-    padding-right: 0;
-  }
-
-  th {
-    font-weight: 400;
-    white-space: nowrap;
-  }
-
-  .offset {
+  // The numbers form a continuous strip in the material of the wheel
+  .number {
+    padding: 0.3rem 0.75rem;
+    background: var(--green);
+    color: var(--offset-color, var(--paper));
+    font-size: 1.25rem;
     font-weight: 700;
+    line-height: 1.4;
     text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 
-  tfoot {
-    border-top: 1px solid rgba(0, 0, 0, 0.2);
+  .description {
+    padding: 0.45rem 0;
+    line-height: 1.35;
+  }
+
+  .sum {
+    font-weight: 700;
+
+    .number {
+      box-shadow: inset 0 3px var(--pink);
+    }
   }
 }
