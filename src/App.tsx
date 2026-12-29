@@ -6,12 +6,11 @@ import "primereact/resources/primereact.min.css";
 import "primeicons/primeicons.css";
 import {useState} from "react";
 import Breakdown from "./Components/Breakdown";
-import useDateHelpers from "./Helpers/DateHelpers";
+import { formatDate, generateDate } from "./Helpers/DateHelpers";
 import Guess from "./Components/Guess";
 import Status from "./Components/Status";
 
 function App() {
-  const {formatDate, generateDate} = useDateHelpers();
   const [dateToGuess, setDateToGuess] = useState(generateDate());
   const [guessedDay, setGuessedDay] = useState<number | null>(null);
   const [startGuessingTime, setStartGuessingTime] = useState(new Date().getTime());

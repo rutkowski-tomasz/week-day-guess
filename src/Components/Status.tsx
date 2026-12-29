@@ -1,5 +1,5 @@
 import React from 'react';
-import useDateHelpers from "../Helpers/DateHelpers";
+import { formatWeekDay } from "../Helpers/DateHelpers";
 import './Status.scss';
 
 interface StatusProps {
@@ -9,8 +9,6 @@ interface StatusProps {
 }
 
 function Status({ dateToGuess, guessedDay, startGuessingTime }: StatusProps) {
-
-    const {formatWeekDay} = useDateHelpers();
 
     const getStatus = () => {
 

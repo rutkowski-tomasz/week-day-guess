@@ -1,7 +1,7 @@
 import React from 'react';
 
 import {Button} from "primereact/button";
-import useDateHelpers from "../Helpers/DateHelpers";
+import { formatWeekDay } from "../Helpers/DateHelpers";
 import './Guess.scss';
 
 interface GuessProps {
@@ -11,8 +11,6 @@ interface GuessProps {
 }
 
 function Guess({ hasGuessed, onGenerateNewGuess, onGuess }: GuessProps) {
-
-    const {formatWeekDay} = useDateHelpers();
 
     return hasGuessed
         ? <div className="buttons">

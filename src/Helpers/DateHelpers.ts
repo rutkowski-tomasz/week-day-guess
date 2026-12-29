@@ -1,40 +1,20 @@
+const WEEK_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-const useDateHelpers = () => {
-    const generateDate = (startYear = 1200, endYear = 2300): Date => {
-        const startDate = new Date(startYear, 1, 1);
-        const endDate = new Date(endYear, 12, 31);
+const pad = (value: number): string => value.toString().padStart(2, '0');
 
-        const diff = endDate.getTime() - startDate.getTime();
-        return new Date(startDate.getTime() + (Math.random() * diff));
-    };
+export const generateDate = (startYear = 1200, endYear = 2300): Date => {
+    const startDate = new Date(startYear, 1, 1);
+    const endDate = new Date(endYear, 12, 31);
 
-    const formatDate = (date: Date): string => {
-        const day = (date.getDate()).toString().padStart(2, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        return `${day}.${month}.${date.getFullYear()}`;
-    };
+    const diff = endDate.getTime() - startDate.getTime();
+    return new Date(startDate.getTime() + (Math.random() * diff));
+};
 
-    const formatWeekDay = (day: number): string => {
-        switch (day) {
-            case 0: return 'Sunday';
-            case 1: return 'Monday';
-            case 2: return 'Tuesday';
-            case 3: return 'Wednesday';
-            case 4: return 'Thursday';
-            case 5: return 'Friday';
-            case 6: return 'Saturday';
-            default: return 'Unknown day';
-        }
-    };
+export const formatDayMonth = (day: number, month: number): string => `${pad(day)}.${pad(month + 1)}`;
 
-    const isLeap = (year: number) => new Date(year, 1, 29).getDate() === 29;
+export const formatDate = (date: Date): string =>
+    `${formatDayMonth(date.getDate(), date.getMonth())}.${date.getFullYear()}`;
 
-    return {
-        generateDate,
-        formatDate,
-        formatWeekDay,
-        isLeap
-    };
-}
+export const formatWeekDay = (day: number): string => WEEK_DAYS[day] ?? 'Unknown day';
 
-export default useDateHelpers;
+export const isLeap = (year: number): boolean => new Date(year, 1, 29).getDate() === 29;
