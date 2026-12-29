@@ -1,4 +1,4 @@
-import { formatDayMonth, formatWeekDay } from '../Helpers/DateHelpers';
+import { formatDayMonth, formatMonth, formatWeekDay } from '../Helpers/DateHelpers';
 import { DoomsdayBreakdown } from '../Helpers/Doomsday';
 import { DAYS_COUNT } from '../Helpers/WheelGeometry';
 import './Breakdown.scss';
@@ -8,60 +8,84 @@ interface BreakdownProps {
     breakdown: DoomsdayBreakdown;
 }
 
-const pluralize = (count: number, singular: string, plural = `${singular}s`): string =>
-    `${count} ${count === 1 ? singular : plural}`;
+const pluralize = (count: number, singular: string): string => `${count} ${singular}${count === 1 ? '' : 's'}`;
 
-const describeDay = (day: string, referenceDay: string, difference: number, offset: number): string => {
-    if (difference === 0) {
-        return `${day} is the reference date of its month`;
+const describeDay = (date: Date, { referenceDay, dayDifference, dayOffset }: DoomsdayBreakdown): string => {
+    const month = date.getMonth();
+    const keyDate = formatDayMonth(referenceDay, month);
+    const monthName = formatMonth(month);
+
+    if (dayDifference === 0) {
+        return `${keyDate} is ${monthName}'s key date`;
     }
 
-    const wholeWeeks = offset - difference;
-    const correction = wholeWeeks === 0 ? '' : `, ${wholeWeeks > 0 ? 'plus' : 'minus'} ${Math.abs(wholeWeeks)}`;
-    return `${day} is ${pluralize(Math.abs(difference), 'day')} ${difference > 0 ? 'after' : 'before'} ${referenceDay}${correction}`;
+    const weeks = (dayOffset - dayDifference) / DAYS_COUNT;
+    const weeksText = Math.abs(weeks) === 1 ? 'a week' : `${Math.abs(weeks)} weeks`;
+    const correction = weeks === 0 ? '' : `, ${weeks > 0 ? 'plus' : 'minus'} ${weeksText}`;
+    const direction = dayDifference > 0 ? 'after' : 'before';
+    return `${pluralize(Math.abs(dayDifference), 'day')} ${direction} ${keyDate}, ${monthName}'s key date${correction}`;
 };
 
-const describeSum = (sum: number, weekDay: number): string => {
-    const turns = Math.floor(sum / DAYS_COUNT);
-    const day = formatWeekDay(weekDay);
+const describeCentury = ({ century, centuryReference, centuryOffset }: DoomsdayBreakdown): string =>
+    `The ${century}s start at ${centuryOffset}${century === centuryReference ? '' : `, like the ${centuryReference}s`}`;
 
-    if (turns === 0) {
-        return weekDay === 0 ? 'No steps, so it stays on Sunday' : `${pluralize(sum, 'step')} from Sunday to ${day}`;
+const describeTwelves = ({ yearOfCentury, twelves }: DoomsdayBreakdown): string => {
+    if (twelves === 0) {
+        return `No twelves fit into ${yearOfCentury}`;
     }
 
-    return weekDay === 0
-        ? `${pluralize(turns, 'full turn')} from Sunday, back to Sunday`
-        : `${pluralize(turns, 'full turn')} from Sunday, then ${weekDay} more to ${day}`;
+    return twelves === 1 ? `1 twelve fits into ${yearOfCentury}` : `${twelves} twelves fit into ${yearOfCentury}`;
+};
+
+const describeRemainder = ({ remainder }: DoomsdayBreakdown): string => {
+    if (remainder === 0) {
+        return 'No years remain';
+    }
+
+    return remainder === 1 ? '1 year remains' : `${remainder} years remain`;
+};
+
+const describeLeapYears = ({ remainder, leapYears }: DoomsdayBreakdown): string => {
+    if (leapYears === 0) {
+        return remainder === 0 ? 'So no leap years either' : 'No leap years among them';
+    }
+
+    return leapYears === 1 ? `1 of those ${remainder} is a leap year` : `${leapYears} of those ${remainder} are leap years`;
+};
+
+const describeSum = ({ sum, weekDay }: DoomsdayBreakdown): string => {
+    if (sum === 0) {
+        return 'Nothing to add, so it stays Sunday';
+    }
+
+    const weeks = Math.floor(sum / DAYS_COUNT);
+    const parts = [
+        weeks > 0 && pluralize(weeks, 'week'),
+        weekDay > 0 && pluralize(weekDay, 'day'),
+    ].filter(Boolean);
+    return `${parts.join(' and ')} after Sunday is ${weekDay === 0 ? 'Sunday again' : formatWeekDay(weekDay)}`;
 };
 
 function Breakdown({ date, breakdown }: BreakdownProps) {
-    const month = date.getMonth();
-    const {
-        referenceDay, dayDifference, dayOffset,
-        century, centuryReference, yearOfCentury,
-        twelves, remainder, leapYears,
-        offsets, sum, weekDay,
-    } = breakdown;
-
     const descriptions = [
-        describeDay(formatDayMonth(date.getDate(), month), formatDayMonth(referenceDay, month), dayDifference, dayOffset),
-        century === centuryReference ? `The ${century}s always add this` : `The ${century}s add the same as the ${centuryReference}s`,
-        `${yearOfCentury} holds ${pluralize(twelves, 'twelve')}`,
-        `${pluralize(remainder, 'year is', 'years are')} left over`,
-        `${remainder} holds ${pluralize(leapYears, 'leap year')}`,
+        describeDay(date, breakdown),
+        describeCentury(breakdown),
+        describeTwelves(breakdown),
+        describeRemainder(breakdown),
+        describeLeapYears(breakdown),
     ];
 
     return (
         <ol className="breakdown" aria-label="How to work it out">
             {descriptions.map((description, i) => (
                 <li key={i}>
-                    <span className={`number offset-${i}`}>+{offsets[i]}</span>{' '}
+                    <span className={`number offset-${i}`}>+{breakdown.offsets[i]}</span>{' '}
                     <span className="description">{description}</span>
                 </li>
             ))}
             <li className="sum">
-                <span className="number">{sum}</span>{' '}
-                <span className="description">{describeSum(sum, weekDay)}</span>
+                <span className="number">{breakdown.sum}</span>{' '}
+                <span className="description">{describeSum(breakdown)}</span>
             </li>
         </ol>
     );

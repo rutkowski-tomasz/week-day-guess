@@ -17,6 +17,10 @@
   min-height: calc(var(--headline) * 2.2 + 2.2rem);
   margin-bottom: 0.75rem;
 
+  @media (max-width: 19rem) {
+    min-height: calc(var(--headline) * 2.2 + 3.75rem);
+  }
+
   p {
     margin: 0;
   }
@@ -52,7 +56,7 @@
   margin-top: 1rem;
 }
 
-.new-date {
+.next-date {
   padding: 0.8rem 1.5rem;
   border: 0;
   border-radius: 0;

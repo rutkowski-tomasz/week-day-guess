@@ -1,4 +1,4 @@
-import { formatWeekDay } from '../Helpers/DateHelpers';
+import { formatDuration, formatWeekDay } from '../Helpers/DateHelpers';
 import './Status.scss';
 
 export interface GuessResult {
@@ -13,11 +13,18 @@ interface StatusProps {
 
 function Status({ weekDay, guess }: StatusProps) {
     const getStatus = ({ day, seconds }: GuessResult) => {
-        const time = `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+        const isCorrect = day === weekDay;
 
-        return day === weekDay
-            ? <><p className="headline">Yes, it's {formatWeekDay(weekDay)}.</p> <p>You took {time}.</p></>
-            : <><p className="headline">No, it's {formatWeekDay(weekDay)}.</p> <p>You picked {formatWeekDay(day)} after {time}.</p></>;
+        return (
+            <>
+                <p className="headline">
+                    {isCorrect
+                        ? `Yes, it's ${formatWeekDay(weekDay)}.`
+                        : `It's ${formatWeekDay(weekDay)}, not ${formatWeekDay(day)}.`}
+                </p>{' '}
+                <p>{isCorrect ? 'Solved' : 'Answered'} in {formatDuration(seconds)}.</p>
+            </>
+        );
     };
 
     return <div className="status" role="status">{guess && getStatus(guess)}</div>;

@@ -19,7 +19,7 @@ function App() {
         setGuess({ day, seconds: Math.floor((Date.now() - startTime) / 1000) });
     };
 
-    const onGenerateNewDate = () => {
+    const onNextDate = () => {
         setDate(generateDate());
         setStartTime(Date.now());
         setGuess(null);
@@ -30,8 +30,8 @@ function App() {
     return (
         <main className="app">
             <header className="prompt">
-                <h1 className={guess ? 'visually-hidden' : 'headline'}>What day of the week is this date?</h1>
-                {!guess && <p>Pick a day on the wheel.</p>}
+                <h1 className={guess ? 'visually-hidden' : 'headline'}>Which weekday is this?</h1>
+                {!guess && <p>Not sure? Guess and see how it's done.</p>}
                 <Status weekDay={breakdown.weekDay} guess={guess} />
             </header>
             <Wheel guessedDay={guess && guess.day} breakdown={breakdown} onGuess={onGuess}>
@@ -43,7 +43,7 @@ function App() {
             </Wheel>
             {guess !== null && (
                 <div className="solution">
-                    <button type="button" className="new-date" onClick={onGenerateNewDate}>New date</button>
+                    <button type="button" className="next-date" onClick={onNextDate}>Next date</button>
                     <Breakdown date={date} breakdown={breakdown} />
                 </div>
             )}

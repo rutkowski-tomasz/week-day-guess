@@ -5,43 +5,43 @@
 
 # week-day-guess
 
-An app that helps you learn how to guess (or rather calculate) the day of the week of any given date.
+Learn to work out the weekday of any date in your head.
 
-## How can I calculate it?
+## How does it work?
 
-Video explanation: [How to Figure Out the Day of the Week For Any Date Ever](https://www.youtube.com/watch?v=714LTMNJy5M)
+Prefer a video? Watch [How to Figure Out the Day of the Week For Any Date Ever](https://www.youtube.com/watch?v=714LTMNJy5M)
 
-Add up these numbers, here for 23.12.1482:
+Add up five small numbers, here for 23.12.1482:
 
 | Step | Example |
 | --- | --- |
-| Days from the month's reference date | 23.12 is 11 days after 12.12, 11 mod 7 = **4** |
-| Century offset | 1400 is the same as 2200, **5** |
-| Full twelves in the last two digits of the year | 82 has **6** |
-| Years left over | 82 - 6 × 12 = **10** |
-| Leap years in the years left over | 10 has **2** |
-| Sum mod 7, where 0 is Sunday | 27 mod 7 = 6, **Saturday** |
+| Days from the month's key date | 23.12 is 11 days after 12.12, minus a week = **4** |
+| Starting number of the century | The 1400s start at **5**, like the 2200s |
+| Twelves in the last two digits of the year | **6** twelves fit into 82 |
+| Years that remain | 82 - 6 × 12 = **10** |
+| Leap years among them, one for every full four | **2** of those 10 |
+| Sum, counted in days after Sunday | 27 days are 3 weeks and 6 days, **Saturday** |
 
-The app draws the same sum on a wheel: count the steps clockwise from Sunday and every full turn is a whole week.
+The app draws the same sum on a wheel: count clockwise from Sunday, and every full turn is a week.
 
-For a date before the reference date, subtract the days instead and add 7 until the result is not negative: 1.01.2024 is 3 days before 4.01, -3 + 7 = **4**.
+For a date before the key date, count backwards and add weeks until the number is not negative: 1.01.2024 is 3 days before 4.01, and -3 plus a week = **4**.
 
-- **Reference dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
-- **Century offsets**: 2000 is 2, 2100 is 0, 2200 is 5, 2300 is 3, and the pattern repeats every 400 years
+- **Key dates**: 3.01 (4.01 in leap years), 28.02 (29.02 in leap years), 14.03, 4.04, 9.05, 6.06, 11.07, 8.08, 5.09, 10.10, 7.11, 12.12
+- **Centuries**: the 2000s start at 2, the 2100s at 0, the 2200s at 5 and the 2300s at 3, and the pattern repeats every 400 years
 
 All dates use the Gregorian calendar, including those before its introduction in 1582.
 
 ## Project showcase
 
-A random date between 1200 and 2300 is picked:
+You get a random date between 1200 and 2300:
 
 ![Guess](/showcase/guess.png "Guess")
 
-Work out which day of the week it is and pick it on the wheel:
+Work out its weekday and pick it on the wheel:
 
 ![Correct response](/showcase/correct.png "Correct response")
 
-Your sum winds round the wheel, one color per number, and lands on the correct day. This also happens after an incorrect answer:
+The sum winds round the wheel, one color per number, and lands on the correct day. A wrong answer shows you the same steps:
 
 ![Incorrect response](/showcase/incorrect.png "Incorrect response")
 

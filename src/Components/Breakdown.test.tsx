@@ -7,35 +7,46 @@ const getSteps = (date: Date) => {
     return screen.getAllByRole('listitem').map((item) => item.textContent);
 };
 
-test('counts backwards from a later reference date', () => {
+test('counts backwards from a later key date', () => {
     expect(getSteps(new Date(2024, 0, 1))).toEqual([
-        '+4 01.01 is 3 days before 04.01, plus 7',
-        '+2 The 2000s always add this',
-        '+2 24 holds 2 twelves',
-        '+0 0 years are left over',
-        '+0 0 holds 0 leap years',
-        '8 1 full turn from Sunday, then 1 more to Monday',
+        "+4 3 days before 04.01, January's key date, plus a week",
+        '+2 The 2000s start at 2',
+        '+2 2 twelves fit into 24',
+        '+0 No years remain',
+        '+0 So no leap years either',
+        '8 1 week and 1 day after Sunday is Monday',
     ]);
 });
 
-test('uses singular forms and leaves out whole weeks when there are none', () => {
-    expect(getSteps(new Date(2113, 2, 15))).toEqual([
-        '+1 15.03 is 1 day after 14.03',
-        '+0 The 2100s always add this',
-        '+1 13 holds 1 twelve',
-        '+1 1 year is left over',
-        '+0 1 holds 0 leap years',
-        '3 3 steps from Sunday to Wednesday',
+test('uses singular forms and leaves out weeks when there are none', () => {
+    expect(getSteps(new Date(2117, 2, 15))).toEqual([
+        "+1 1 day after 14.03, March's key date",
+        '+0 The 2100s start at 0',
+        '+1 1 twelve fits into 17',
+        '+5 5 years remain',
+        '+1 1 of those 5 is a leap year',
+        '8 1 week and 1 day after Sunday is Monday',
+    ]);
+});
+
+test('describes years below twelve', () => {
+    expect(getSteps(new Date(2101, 2, 28))).toEqual([
+        "+0 14 days after 14.03, March's key date, minus 2 weeks",
+        '+0 The 2100s start at 0',
+        '+0 No twelves fit into 1',
+        '+1 1 year remains',
+        '+0 No leap years among them',
+        '1 1 day after Sunday is Monday',
     ]);
 });
 
 test('describes sums that end on Sunday', () => {
     expect(getSteps(new Date(2100, 2, 14))).toEqual(expect.arrayContaining([
-        '+0 14.03 is the reference date of its month',
-        '0 No steps, so it stays on Sunday',
+        "+0 14.03 is March's key date",
+        '0 Nothing to add, so it stays Sunday',
     ]));
 });
 
-test('describes full turns that end on Sunday', () => {
-    expect(getSteps(new Date(2024, 0, 7)).pop()).toBe('7 1 full turn from Sunday, back to Sunday');
+test('describes whole weeks that end on Sunday', () => {
+    expect(getSteps(new Date(2024, 0, 7)).pop()).toBe('7 1 week after Sunday is Sunday again');
 });
